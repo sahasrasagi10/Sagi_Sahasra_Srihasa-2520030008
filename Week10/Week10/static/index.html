@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Week 10 - Transformer Comparison</title>
+</head>
+<body>
+    <h2>BERT vs DistilGPT-2 vs Flan-T5</h2>
+
+    <form id="form">
+        <p>BERT sentence (include [MASK]):</p>
+        <input id="bert" value="The data structure that uses LIFO order is a [MASK].">
+
+        <p>Question:</p>
+        <input id="question" value="Which data structure uses FIFO order?">
+
+        <br><br>
+        <button type="submit">Compare Models</button>
+    </form>
+
+    <pre id="result"></pre>
+
+    <script>
+        document.getElementById("form").onsubmit = async function(e) {
+            e.preventDefault();
+
+            const response = await fetch("/compare", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({
+                    bert_text: document.getElementById("bert").value,
+                    text: document.getElementById("question").value
+                })
+            });
+
+            document.getElementById("result").textContent =
+                JSON.stringify(await response.json(), null, 2);
+        };
+    </script>
+</body>
+</html>
